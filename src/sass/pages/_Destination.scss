@@ -1,0 +1,177 @@
+// @import '../../../sass/main';
+
+.destination-bg {
+    background: url('http:/assets/destination/background-destination-mobile.jpg');
+
+    padding-left: 3rem;
+    padding-right: 3rem;
+    padding-bottom: 3rem;
+    min-height: 100vh;
+    @include page-background-styles;
+
+    @include for-tablet {
+        background: url('http:/assets/destination/background-destination-tablet.jpg');
+    }
+    @include for-desktop {
+        background: url('http:/assets/destination/background-destination-desktop.jpg');
+    }
+}
+
+#destId {
+    padding-top: 8rem !important;
+}
+
+.destination {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-items: center;
+    gap: 2rem;
+
+    @include for-tablet {
+    }
+
+    @include for-desktop {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    &__right {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+
+        @include for-desktop {
+            align-items: flex-start;
+            text-align: start;
+        }
+    }
+
+    &__planet-img-container {
+        width: 10.625rem;
+
+        @include for-tablet {
+            width: 18.75rem;
+        }
+
+        @include for-desktop {
+            width: 27.8125rem;
+        }
+    }
+
+    &__planet-img {
+        width: 100%;
+    }
+
+    &__planet-name {
+        @include heading-jumbo-2;
+    }
+
+    &__nav-list {
+        height: 3rem;
+        display: flex;
+        align-items: center;
+        // justify-content: space-around;
+        gap: 1rem;
+        list-style: none;
+
+        @include for-tablet {
+            gap: 2rem;
+        }
+
+        @include for-desktop {
+            gap: 2.5rem;
+        }
+    }
+
+    &__nav-item {
+        // outline: 1px solid $white;
+        height: 100%;
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+    }
+
+    &__nav-link {
+        text-decoration: none;
+        color: $white;
+        font-family: $font-condensed;
+        background: transparent;
+        border: none;
+        letter-spacing: 2.7px;
+        font-size: 1rem;
+        font-weight: 300;
+        text-transform: uppercase;
+
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.active {
+            border-bottom: 2px solid $white;
+        }
+
+        &:hover {
+            border-bottom: 2px solid rgba($light_blue, 0.5);
+        }
+    }
+
+    &__planet-description {
+        // text-align: center;
+        line-height: 1.75;
+    }
+
+    hr {
+        width: 100%;
+        border: 1px solid $grey;
+        margin: 1rem 0;
+    }
+
+    &__info-section {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+
+        @include for-tablet {
+            flex-direction: row;
+            gap: 2rem;
+        }
+    }
+
+    &__info-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: center;
+
+        @include for-desktop {
+            align-items: flex-start;
+        }
+    }
+
+    &__subheading1 {
+        color: $white;
+        font-size: $fontsize7;
+        text-align: center;
+    }
+
+    &__subheading2 {
+        color: $light_blue;
+        letter-spacing: 2.35px;
+        text-align: center;
+    }
+}
+
+// .content-wrapper {
+//     display: grid;
+//     padding: 3rem;
+//     align-items: center;
+
+//     &__planet-img {
+//         width: 100%;
+//         // object-fit: contain;
+//     }
+// }

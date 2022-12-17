@@ -1,0 +1,203 @@
+.tech-bg {
+    background: url('http:/assets/technology/background-technology-mobile.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    width: 100vw;
+
+    @media screen and (min-width: 480px) {
+        background: url('http:/assets/technology/background-technology-tablet.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        object-fit: center;
+    }
+    @media screen and (min-width: 768px) {
+        background: url('http:/assets/technology/background-technology-desktop.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        object-fit: center;
+    }
+}
+
+.tech {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        'heading'
+        'image'
+        'navlist'
+        'info';
+    gap: 2rem;
+
+    @include for-desktop {
+        grid-template-columns: 1fr 3fr 2fr;
+        grid-template-rows: 1fr 2fr;
+        grid-template-areas:
+            'heading heading heading'
+            'navlist info image';
+    }
+
+    &__main-heading {
+        justify-self: center;
+        grid-area: heading;
+        padding-top: 2rem;
+        font-family: $font-condensed;
+        font-size: 1rem;
+        color: $white;
+        letter-spacing: 0.16875rem;
+        margin-bottom: 1.5rem;
+
+        @include for-tablet {
+            justify-self: flex-start;
+            font-size: 1.25rem;
+            letter-spacing: 3.38px;
+            text-align: left;
+            margin-top: 4rem;
+            font-weight: 400;
+        }
+
+        @include for-desktop {
+            font-size: 1.75rem;
+            letter-spacing: 0.295rem;
+            text-align: left;
+        }
+
+        span {
+            font-family: $font-condensed;
+            color: rgba($white, 0.25);
+            margin-right: 1rem;
+        }
+    }
+
+    &__img-container {
+        grid-area: image;
+        min-height: 170px;
+
+        margin: 0 auto;
+    }
+
+    &__img-portrait {
+        display: none;
+        width: 100%;
+
+        @include for-desktop {
+            display: block;
+        }
+    }
+
+    &__img-landscape {
+        display: block;
+        width: 100%;
+
+        @include for-desktop {
+            display: none;
+        }
+    }
+
+    &__nav-list {
+        grid-area: navlist;
+        // padding-top: 1rem;
+        align-self: center;
+        justify-self: center;
+        display: flex;
+
+        align-items: center;
+        gap: 1rem;
+        list-style: none;
+
+        @include for-tablet {
+            gap: 1.2rem;
+            order: 3;
+        }
+
+        @include for-desktop {
+            gap: 2.5rem;
+            justify-self: start;
+            margin-left: 1.5rem;
+            align-self: start;
+            flex-direction: column;
+        }
+    }
+
+    &__nav-link {
+        width: 2.5rem;
+        height: 2.5rem;
+        color: $white;
+        font-family: $font-serif;
+        border-radius: 50%;
+        border: 1px solid $grey;
+        background: transparent;
+
+        &.active {
+            background: $white;
+            color: $black;
+        }
+    }
+
+    &__info {
+        grid-area: info;
+    }
+
+    &__description {
+        // grid-area: description;
+        // padding-top: 1rem;
+        margin-top: 2rem;
+        text-align: center;
+        padding-bottom: 1rem;
+        line-height: 1.5625rem; // 25px
+
+        @include for-tablet {
+            max-width: 500px;
+            margin: 0 auto;
+            margin-top: 1.5rem;
+            line-height: 1.75rem; //28px;
+        }
+
+        @include for-desktop {
+            text-align: left;
+            line-height: 1.5625rem;
+        }
+    }
+
+    &__info-heading {
+        // grid-area: info-heading;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+
+        @include for-desktop {
+            align-items: flex-start;
+        }
+    }
+
+    &__subheading {
+        font-size: 0.875rem; // 14px;
+        letter-spacing: 2.36px;
+        font-family: $font-condensed;
+        font-weight: 400;
+        color: $light_blue;
+        text-align: center;
+
+        // @include for-desktop {
+        //     text-align: left;
+
+        // }
+    }
+
+    &__name {
+        font-size: 1.5rem;
+
+        @include for-tablet {
+            font-size: 2.5rem;
+        }
+
+        @include for-desktop {
+            font-size: 3.5rem;
+        }
+    }
+}

@@ -1,0 +1,44 @@
+.d-xs {
+    display: block;
+
+    @media screen and (min-width: 376px) {
+        display: none;
+    }
+}
+
+.container {
+    max-width: 1100px;
+    padding: 2rem;
+    padding-bottom: 0;
+
+    margin: 0 auto;
+
+    @include for-tablet {
+        max-width: 768px;
+    }
+
+    @include for-desktop {
+        max-width: 1100px;
+    }
+}
+
+// Font size classes
+.fs-1 {
+    font-size: $fontsize1;
+}
+
+.fs-2 {
+    font-size: $fontsize2;
+}
+
+.fs-3 {
+    font-size: $fontsize3;
+}
+
+.fs-4 {
+    font-size: $fontsize4;
+}
+
+.fs-5 {
+    font-size: $fontsize5;
+}

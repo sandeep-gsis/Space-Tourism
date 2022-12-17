@@ -1,0 +1,239 @@
+// @import '../../../sass/main';
+
+.crew-bg {
+    background: url('http:/assets/crew/background-crew-mobile.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    width: 100vw;
+
+    @media screen and (min-width: 480px) {
+        background: url('http:/assets/crew/background-crew-tablet.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        object-fit: center;
+    }
+    @media screen and (min-width: 768px) {
+        background: url('http:/assets/crew/background-crew-desktop.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        object-fit: center;
+    }
+}
+.maincontent {
+    padding-top: 4rem !important;
+    max-height: 100vh;
+
+    @include for-tablet {
+        padding-top: 2rem !important;
+    }
+
+    @include for-desktop {
+        padding-top: 4rem !important;
+    }
+}
+
+.crew {
+    // height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+    // grid-template-rows: 1fr 2fr;
+    grid-template-areas:
+        'heading'
+        'image'
+        'line'
+        'navlist'
+        'info';
+    justify-items: center;
+    align-items: center;
+    gap: 1rem;
+
+    @include for-tablet {
+        min-height: 100vh;
+        grid-template-areas:
+            'heading'
+            'info'
+            'navlist'
+            'image';
+    }
+
+    @include for-desktop {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            'heading image'
+            'info image'
+            'navlist image';
+    }
+
+    &__main-heading {
+        justify-self: flex-start;
+        order: 1;
+        grid-area: heading;
+        font-family: $font-condensed;
+
+        // margin-top: 8rem;
+        font-size: 1rem;
+        color: $white;
+        // text-align: center;
+        letter-spacing: 0.16875rem;
+        margin-bottom: 1.5rem;
+
+        @include for-tablet {
+            font-size: 1.25rem;
+            letter-spacing: 3.38px;
+            text-align: left;
+            margin-top: 4rem;
+            font-weight: 400;
+        }
+
+        @include for-desktop {
+            font-size: 1.75rem;
+            letter-spacing: 0.295rem;
+            text-align: left;
+        }
+
+        span {
+            font-family: $font-condensed;
+            color: rgba($white, 0.25);
+            margin-right: 1rem;
+        }
+    }
+
+    &__info {
+        grid-area: info;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+
+        @include for-tablet {
+            max-width: 28.625rem; // 258px
+            order: 2;
+            min-height: 12.5rem; // 200px;
+        }
+
+        @include for-desktop {
+            text-align: left;
+        }
+    }
+
+    &__img-container {
+        grid-area: image;
+        width: 20.4375rem; // 327px;
+        height: 100%;
+        // height: 13.9375rem; // 223px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+
+        @include for-tablet {
+            min-height: unset;
+        }
+
+        @include for-desktop {
+            width: 80%;
+            // display: flex;
+            // flex-direction: column;
+            // height: unset;
+        }
+    }
+
+    &__img {
+        width: 60%;
+
+        object-fit: cover;
+
+        @include for-tablet {
+            overflow: hidden;
+        }
+
+        @include for-desktop {
+            width: 100%;
+            object-fit: contain;
+        }
+    }
+
+    hr {
+        grid-area: line;
+        position: relative;
+        top: -18px;
+        width: 100%;
+        border: 0.03125rem solid $grey;
+
+        @include for-tablet {
+            display: none;
+        }
+    }
+
+    &__nav-list {
+        grid-area: navlist;
+        height: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        list-style: none;
+
+        @include for-tablet {
+            gap: 1.2rem;
+            order: 3;
+        }
+
+        @include for-desktop {
+            gap: 2.5rem;
+            justify-self: start;
+            margin-left: 1.5rem;
+            align-self: start;
+        }
+    }
+
+    &__nav-link {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: none;
+        background: $grey;
+
+        &.active {
+            background: $white;
+            width: 12px;
+            height: 12px;
+        }
+    }
+
+    &__role {
+        font-size: 1rem;
+        font-family: $font-serif;
+        text-transform: uppercase;
+        color: rgba($white, 0.5);
+
+        @include for-tablet {
+            font-size: 1.5rem;
+        }
+
+        @include for-desktop {
+            font-size: 2rem;
+        }
+    }
+
+    &__name {
+        font-size: 1.5rem;
+        font-family: $font-serif;
+        text-transform: uppercase;
+
+        @include for-tablet {
+            font-size: 2.5rem;
+        }
+
+        @include for-desktop {
+            font-size: 3.5rem;
+        }
+    }
+
+    &__bio {
+        line-height: 1.5625rem; // 25px;
+    }
+}

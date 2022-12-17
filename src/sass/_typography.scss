@@ -1,0 +1,34 @@
+@import './variables';
+
+@mixin heading-jumbo-1 {
+    font-size: $fontsize3;
+
+    @include for-tablet {
+        font-size: $fontsize1;
+    }
+    @include for-desktop {
+        font-size: $fontsize1;
+    }
+}
+
+@mixin heading-jumbo-2 {
+    font-size: $fontsize4;
+
+    @include for-tablet {
+        font-size: $fontsize3;
+    }
+    @include for-desktop {
+        font-size: $fontsize2;
+    }
+}
+
+@mixin heading-jumbo-3 {
+    font-size: $fontsize7;
+
+    @include for-tablet {
+        font-size: $fontsize5;
+    }
+    @include for-desktop {
+        font-size: $fontsize4;
+    }
+}

@@ -1,0 +1,110 @@
+// @import '../../sass/main';
+
+.header {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: transparent;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 6rem;
+    padding: 1.5rem;
+
+    @media screen and (min-width: 480px) {
+        padding-left: 1.5rem;
+        padding-right: unset;
+    }
+
+    @media screen and (min-width: 768px) {
+        margin-top: 30px;
+    }
+
+    &__nav-line {
+        display: none;
+        height: 1px;
+        width: 100%;
+        background: rgba($light_blue, 0.3);
+        margin-left: 2rem;
+        position: relative;
+        left: 20px;
+        z-index: 5;
+
+        @media screen and (min-width: 768px) {
+            display: block;
+        }
+    }
+
+    &__nav {
+        display: none;
+
+        @media screen and (min-width: 480px) {
+            display: flex;
+            padding: 0 2.5rem;
+            height: 96px;
+            background: rgba($light_blue, 0.1);
+            backdrop-filter: blur(2.5rem);
+        }
+
+        @media screen and (min-width: 768px) {
+            min-width: 60vw;
+        }
+    }
+
+    &__nav-list {
+        display: flex;
+        align-items: center;
+        // justify-content: space-around;
+        gap: 2.5rem;
+        list-style: none;
+    }
+
+    &__nav-item {
+        // outline: 1px solid $white;
+        height: 100%;
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+    }
+
+    &__nav-link {
+        text-decoration: none;
+        color: $white;
+        font-family: $font-condensed;
+        letter-spacing: 2.7px;
+        font-size: 1rem;
+        font-weight: 300;
+        text-transform: uppercase;
+
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.active {
+            border-bottom: 2px solid $white;
+        }
+
+        &:hover {
+            border-bottom: 2px solid rgba($light_blue, 0.5);
+        }
+    }
+
+    &__hamburger {
+        @media screen and (min-width: 480px) {
+            display: none;
+        }
+    }
+
+    // &__nav {
+    //     // position: relative;
+    // }
+
+    // &__nav-item {
+    //     display: flex;
+    //     flex-direction: row;
+    // }
+}
