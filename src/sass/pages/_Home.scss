@@ -3,7 +3,7 @@
 
 .home-bg {
     // padding-top: 8rem;
-    background: url('http:/assets/home/background-home-mobile.jpg');
+    background: url('/assets/home/background-home-mobile.jpg');
 
     padding-left: 3rem;
     padding-right: 3rem;
@@ -11,11 +11,11 @@
     @include page-background-styles;
 
     @include for-tablet {
-        background: url('http:/assets/home/background-home-tablet.jpg');
+        background: url('/assets/home/background-home-tablet.jpg');
     }
 
     @include for-desktop {
-        background: url('http:/assets/home/background-home-desktop.jpg');
+        background: url('/assets/home/background-home-desktop.jpg');
     }
 }
 
