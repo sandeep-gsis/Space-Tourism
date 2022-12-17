@@ -1,7 +1,7 @@
 // @import '../../../sass/main';
 
 .destination-bg {
-    background: url('http:/assets/destination/background-destination-mobile.jpg');
+    background: url('/assets/destination/background-destination-mobile.jpg');
 
     padding-left: 3rem;
     padding-right: 3rem;
@@ -10,10 +10,10 @@
     @include page-background-styles;
 
     @include for-tablet {
-        background: url('http:/assets/destination/background-destination-tablet.jpg');
+        background: url('/assets/destination/background-destination-tablet.jpg');
     }
     @include for-desktop {
-        background: url('http:/assets/destination/background-destination-desktop.jpg');
+        background: url('/assets/destination/background-destination-desktop.jpg');
     }
 }
 
